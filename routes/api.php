@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BridgeController;
+use App\Http\Controllers\Api\BridgeEvaluationController;
 use App\Http\Controllers\Api\CameraController;
 use App\Http\Controllers\Api\CameraDataController;
 use App\Http\Controllers\Api\AccelerometerSensorController;
@@ -9,6 +10,7 @@ use App\Http\Controllers\Api\AccelerometerDataController;
 use App\Http\Controllers\Api\CompanyController;
 use App\Http\Controllers\Api\LocationController;
 use App\Http\Controllers\Api\SinkNodeController;
+use App\Http\Controllers\Api\SinkNodeIngestController;
 use App\Http\Controllers\Api\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -45,13 +47,16 @@ Route::middleware('auth:sanctum')->group(function () {
     // ─── Companies ───────────────────────────────────────────────────────────
     Route::apiResource('companies', CompanyController::class);
 
-    // ─── Bridges ─────────────────────────────────────────────────────────────
+    // ─── Bridges & Structural Evaluation ────────────────────────────────────
     Route::apiResource('bridges', BridgeController::class);
+    Route::get('bridges/{id}/evaluations', [BridgeEvaluationController::class, 'index']);
+    Route::post('bridges/{id}/evaluate',   [BridgeEvaluationController::class, 'store']);
 
     // ─── Users ───────────────────────────────────────────────────────────────
     Route::apiResource('users', UserController::class);
 
-    // ─── Sink Nodes ──────────────────────────────────────────────────────────
+    // ─── Sink Nodes & IoT Ingest ─────────────────────────────────────────────
+    Route::post('sink-nodes/ingest', [SinkNodeIngestController::class, 'ingest']);
     Route::apiResource('sink-nodes', SinkNodeController::class);
 
     // ─── Cameras ─────────────────────────────────────────────────────────────

@@ -17,10 +17,18 @@ class AccelerometerSensorData extends Model
         'recorded_at',
         'frequency_hz',
         'amplitude',
+        'rms_amplitude',
+        'peak_to_peak',
+        'truck_vibration_detected',
     ];
 
     protected $casts = [
-        'recorded_at' => 'datetime',
+        'recorded_at'              => 'datetime',
+        'frequency_hz'             => 'float',
+        'amplitude'                => 'float',
+        'rms_amplitude'            => 'float',
+        'peak_to_peak'             => 'float',
+        'truck_vibration_detected' => 'boolean',
     ];
 
     public function sensor(): BelongsTo

@@ -29,11 +29,36 @@ class Bridge extends Model
         'thickness_of_wearing_surface',
         'compressive_strength_28_days',
         'unit_weight_of_concrete',
+        'theoretical_frequency_hz',
+        'latest_measured_frequency_hz',
+        'last_evaluated_at',
+    ];
+
+    protected $casts = [
+        'rating'                       => 'integer',
+        'theoretical_frequency_hz'     => 'float',
+        'latest_measured_frequency_hz' => 'float',
+        'last_evaluated_at'            => 'datetime',
     ];
 
     public function sensors(): HasMany
     {
         return $this->hasMany(AccelerometerWirelessSensor::class);
+    }
+
+    public function sinkNodes(): HasMany
+    {
+        return $this->hasMany(SinkNode::class);
+    }
+
+    public function evaluations(): HasMany
+    {
+        return $this->hasMany(BridgeEvaluation::class);
+    }
+
+    public function latestEvaluation()
+    {
+        return $this->hasOne(BridgeEvaluation::class)->latestOfMany('evaluated_at');
     }
 
     public function city()

@@ -85,7 +85,13 @@ class AccelerometerDataController extends Controller
 
                 $row = AccelerometerSensorData::updateOrCreate(
                     ['accelerometer_wireless_sensor_id' => $sensorId, 'recorded_at' => $recordedAt],
-                    ['frequency_hz' => $item['frequency_hz'], 'amplitude' => $item['amplitude']]
+                    [
+                        'frequency_hz'             => $item['frequency_hz'],
+                        'amplitude'                => $item['amplitude'],
+                        'rms_amplitude'            => $item['rms_amplitude'] ?? null,
+                        'peak_to_peak'             => $item['peak_to_peak'] ?? null,
+                        'truck_vibration_detected' => (bool) ($item['truck_vibration_detected'] ?? false),
+                    ]
                 );
 
                 $inserted[] = $row;
@@ -125,7 +131,13 @@ class AccelerometerDataController extends Controller
 
         $entry = AccelerometerSensorData::updateOrCreate(
             ['accelerometer_wireless_sensor_id' => $sensorId, 'recorded_at' => $recordedAt],
-            ['frequency_hz' => $request->frequency_hz, 'amplitude' => $request->amplitude]
+            [
+                'frequency_hz'             => $request->frequency_hz,
+                'amplitude'                => $request->amplitude,
+                'rms_amplitude'            => $request->input('rms_amplitude'),
+                'peak_to_peak'             => $request->input('peak_to_peak'),
+                'truck_vibration_detected' => $request->boolean('truck_vibration_detected', false),
+            ]
         );
 
         return response()->json([

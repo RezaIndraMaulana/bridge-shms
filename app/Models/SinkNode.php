@@ -12,6 +12,13 @@ class SinkNode extends Model
         'bridge_id',
         'ip_address',
         'status',
+        'last_seq',
+        'last_seen_at',
+    ];
+
+    protected $casts = [
+        'last_seq'     => 'integer',
+        'last_seen_at' => 'datetime',
     ];
 
     public function bridge(): BelongsTo
@@ -27,5 +34,10 @@ class SinkNode extends Model
     public function accelerometerSensors(): HasMany
     {
         return $this->hasMany(AccelerometerWirelessSensor::class);
+    }
+
+    public function evaluations(): HasMany
+    {
+        return $this->hasMany(BridgeEvaluation::class);
     }
 }

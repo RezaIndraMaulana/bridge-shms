@@ -63,14 +63,17 @@ class SimulationSeeder extends Seeder
         $this->command->info("✓ 3 CameraData samples inserted.");
 
         // ─── Accelerometer Sensor ─────────────────────────────────────────
-        $sensor = AccelerometerWirelessSensor::firstOrCreate(
+        $sensor = AccelerometerWirelessSensor::updateOrCreate(
             ['mac_address' => 'FF:EE:DD:CC:BB:01'],
             [
-                'bridge_id'   => $bridge->id,
-                'name'        => 'Sensor Accelerometer A1',
-                'brand_model' => 'ADXL345',
-                'mac_address' => 'FF:EE:DD:CC:BB:01',
-                'type'        => 'wireless',
+                'bridge_id'        => $bridge->id,
+                'sink_node_id'     => $sinkNode->id,
+                'hardware_node_id' => 1,
+                'name'             => 'Sensor Accelerometer A1',
+                'brand_model'      => 'ADXL345',
+                'type'             => 'wireless',
+                'battery_level'    => 87,
+                'sampling_rate_hz' => 200.0,
             ]
         );
 

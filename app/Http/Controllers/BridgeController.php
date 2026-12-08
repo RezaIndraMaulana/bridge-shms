@@ -35,7 +35,7 @@ class BridgeController extends Controller
             'city_id'                           => 'nullable|exists:cities,id',
             'latitude'                          => 'required|numeric',
             'longitude'                         => 'required|numeric',
-            'rating'                            => 'nullable|integer|min:0|max:10',
+            'rating'                            => 'nullable|integer|min:0|max:9',
             'photo'                             => 'nullable|image|mimes:jpeg,png,jpg|max:5120',
             'maintenance_status'                => 'nullable|string|max:255',
             'support_type'                      => 'nullable|string|max:255',
@@ -57,7 +57,7 @@ class BridgeController extends Controller
             $validated['city_id'] = City::first()->id ?? 1;
         }
 
-        if (empty($validated['rating'])) {
+        if (!isset($validated['rating'])) {
             $validated['rating'] = 8;
         }
 
@@ -90,7 +90,7 @@ class BridgeController extends Controller
             'city_id'                           => 'nullable|exists:cities,id',
             'latitude'                          => 'required|numeric',
             'longitude'                         => 'required|numeric',
-            'rating'                            => 'nullable|integer|min:0|max:10',
+            'rating'                            => 'nullable|integer|min:0|max:9',
             'photo'                             => 'nullable|image|mimes:jpeg,png,jpg|max:5120',
             'remove_photo'                      => 'nullable|boolean',
             'maintenance_status'                => 'nullable|string|max:255',

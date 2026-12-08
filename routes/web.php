@@ -17,6 +17,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // ── Dashboard ─────────────────────────────────────────────────────────
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/dashboard/bridges/{bridge}', [DashboardController::class, 'show'])->name('dashboard.bridge.show');
+    Route::get('/dashboard/bridges/{bridge}/telemetry', [DashboardController::class, 'telemetry'])->name('dashboard.bridge.telemetry');
 
     // ── Management Area ──────────────────────────────────────────────────
 

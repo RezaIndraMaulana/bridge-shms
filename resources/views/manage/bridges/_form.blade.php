@@ -21,45 +21,45 @@
             @enderror
         </div>
 
-        {{-- Box Beam Length --}}
+        {{-- Box Beam Length (m) --}}
         <div>
-            <label for="box_beam_length" class="block font-medium text-gray-700 mb-1">Box Beam Length</label>
+            <label for="box_beam_length" class="block font-medium text-gray-700 mb-1">Box Beam Length (m)</label>
             <input type="number"
                    step="any"
                    name="box_beam_length"
                    id="box_beam_length"
                    value="{{ old('box_beam_length', $b?->box_beam_length) }}"
-                   placeholder="Enter Box Beam Length"
+                   placeholder="Enter Box Beam Length (m)"
                    class="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition text-sm">
             @error('box_beam_length')
                 <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
             @enderror
         </div>
 
-        {{-- Box beam outside width --}}
+        {{-- Box beam outside width (m) --}}
         <div>
-            <label for="box_beam_outside_width" class="block font-medium text-gray-700 mb-1">Box beam outside width</label>
+            <label for="box_beam_outside_width" class="block font-medium text-gray-700 mb-1">Box beam outside width (m)</label>
             <input type="number"
                    step="any"
                    name="box_beam_outside_width"
                    id="box_beam_outside_width"
                    value="{{ old('box_beam_outside_width', $b?->box_beam_outside_width) }}"
-                   placeholder="Enter Box beam outside width"
+                   placeholder="Enter Box beam outside width (m)"
                    class="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition text-sm">
             @error('box_beam_outside_width')
                 <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
             @enderror
         </div>
 
-        {{-- Box beam inside height (in) --}}
+        {{-- Box beam inside height (m) --}}
         <div>
-            <label for="box_beam_inside_height" class="block font-medium text-gray-700 mb-1">Box beam inside height (in)</label>
+            <label for="box_beam_inside_height" class="block font-medium text-gray-700 mb-1">Box beam inside height (m)</label>
             <input type="number"
                    step="any"
                    name="box_beam_inside_height"
                    id="box_beam_inside_height"
                    value="{{ old('box_beam_inside_height', $b?->box_beam_inside_height) }}"
-                   placeholder="Enter Box beam inside height (in)"
+                   placeholder="Enter Box beam inside height (m)"
                    class="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition text-sm">
             @error('box_beam_inside_height')
                 <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
@@ -80,30 +80,30 @@
             @enderror
         </div>
 
-        {{-- Thickness of box beam end (in) --}}
+        {{-- Thickness of box beam end (m) --}}
         <div>
-            <label for="thickness_of_box_beam_end" class="block font-medium text-gray-700 mb-1">Thickness of box beam end (in)</label>
+            <label for="thickness_of_box_beam_end" class="block font-medium text-gray-700 mb-1">Thickness of box beam end (m)</label>
             <input type="number"
                    step="any"
                    name="thickness_of_box_beam_end"
                    id="thickness_of_box_beam_end"
                    value="{{ old('thickness_of_box_beam_end', $b?->thickness_of_box_beam_end) }}"
-                   placeholder="Enter Thickness of box beam end (in)"
+                   placeholder="Enter Thickness of box beam end (m)"
                    class="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition text-sm">
             @error('thickness_of_box_beam_end')
                 <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
             @enderror
         </div>
 
-        {{-- 28-day compressive strength of concrete (psi) --}}
+        {{-- 28-day compressive strength of concrete (MPa) --}}
         <div>
-            <label for="compressive_strength_28_days" class="block font-medium text-gray-700 mb-1">28-day compressive strength of concrete (psi)</label>
+            <label for="compressive_strength_28_days" class="block font-medium text-gray-700 mb-1">28-day compressive strength of concrete (MPa)</label>
             <input type="number"
                    step="any"
                    name="compressive_strength_28_days"
                    id="compressive_strength_28_days"
                    value="{{ old('compressive_strength_28_days', $b?->compressive_strength_28_days) }}"
-                   placeholder="Enter 28-day compressive strength of conc"
+                   placeholder="Enter 28-day compressive strength (MPa)"
                    class="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition text-sm">
             @error('compressive_strength_28_days')
                 <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
@@ -152,30 +152,30 @@
             @enderror
         </div>
 
-        {{-- Box Beam inside width --}}
+        {{-- Box Beam inside width (m) --}}
         <div>
-            <label for="box_beam_inside_width" class="block font-medium text-gray-700 mb-1">Box Beam inside width</label>
+            <label for="box_beam_inside_width" class="block font-medium text-gray-700 mb-1">Box Beam inside width (m)</label>
             <input type="number"
                    step="any"
                    name="box_beam_inside_width"
                    id="box_beam_inside_width"
                    value="{{ old('box_beam_inside_width', $b?->box_beam_inside_width) }}"
-                   placeholder="Enter Box Beam inside width"
+                   placeholder="Enter Box Beam inside width (m)"
                    class="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition text-sm">
             @error('box_beam_inside_width')
                 <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
             @enderror
         </div>
 
-        {{-- Box beam outside height (in) --}}
+        {{-- Box beam outside height (m) --}}
         <div>
-            <label for="box_beam_outside_height" class="block font-medium text-gray-700 mb-1">Box beam outside height (in)</label>
+            <label for="box_beam_outside_height" class="block font-medium text-gray-700 mb-1">Box beam outside height (m)</label>
             <input type="number"
                    step="any"
                    name="box_beam_outside_height"
                    id="box_beam_outside_height"
                    value="{{ old('box_beam_outside_height', $b?->box_beam_outside_height) }}"
-                   placeholder="Enter Box beam outside height (in)"
+                   placeholder="Enter Box beam outside height (m)"
                    class="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition text-sm">
             @error('box_beam_outside_height')
                 <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
@@ -196,45 +196,45 @@
             @enderror
         </div>
 
-        {{-- Thickness of diaphragms (in) --}}
+        {{-- Thickness of diaphragms (m) --}}
         <div>
-            <label for="thickness_at_diaphragms" class="block font-medium text-gray-700 mb-1">Thickness of diaphragms (in)</label>
+            <label for="thickness_at_diaphragms" class="block font-medium text-gray-700 mb-1">Thickness of diaphragms (m)</label>
             <input type="number"
                    step="any"
                    name="thickness_at_diaphragms"
                    id="thickness_at_diaphragms"
                    value="{{ old('thickness_at_diaphragms', $b?->thickness_at_diaphragms) }}"
-                   placeholder="Enter Thickness of diaphragms (in)"
+                   placeholder="Enter Thickness of diaphragms (m)"
                    class="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition text-sm">
             @error('thickness_at_diaphragms')
                 <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
             @enderror
         </div>
 
-        {{-- Thickness of wearing surface (in) --}}
+        {{-- Thickness of wearing surface (m) --}}
         <div>
-            <label for="thickness_of_wearing_surface" class="block font-medium text-gray-700 mb-1">Thickness of wearing surface (in)</label>
+            <label for="thickness_of_wearing_surface" class="block font-medium text-gray-700 mb-1">Thickness of wearing surface (m)</label>
             <input type="number"
                    step="any"
                    name="thickness_of_wearing_surface"
                    id="thickness_of_wearing_surface"
                    value="{{ old('thickness_of_wearing_surface', $b?->thickness_of_wearing_surface) }}"
-                   placeholder="Enter Thickness of wearing surface (in)"
+                   placeholder="Enter Thickness of wearing surface (m)"
                    class="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition text-sm">
             @error('thickness_of_wearing_surface')
                 <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
             @enderror
         </div>
 
-        {{-- Unit weight of concrete (lb/ft) --}}
+        {{-- Unit weight of concrete (kg/m³) --}}
         <div>
-            <label for="unit_weight_of_concrete" class="block font-medium text-gray-700 mb-1">Unit wight of concrete (lb/ft)</label>
+            <label for="unit_weight_of_concrete" class="block font-medium text-gray-700 mb-1">Unit weight of concrete (kg/m³)</label>
             <input type="number"
                    step="any"
                    name="unit_weight_of_concrete"
                    id="unit_weight_of_concrete"
                    value="{{ old('unit_weight_of_concrete', $b?->unit_weight_of_concrete) }}"
-                   placeholder="Enter Unit wight of concrete (lb/ft)"
+                   placeholder="Enter Unit weight of concrete (kg/m³)"
                    class="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition text-sm">
             @error('unit_weight_of_concrete')
                 <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
@@ -244,10 +244,10 @@
         {{-- Maintenance Status & Rating in collapsed or compact row --}}
         <div class="grid grid-cols-2 gap-3">
             <div>
-                <label for="rating" class="block font-medium text-gray-700 mb-1">Bridge Rating (1-10)</label>
+                <label for="rating" class="block font-medium text-gray-700 mb-1">NBI Rating (0-9)</label>
                 <input type="number"
-                       min="1"
-                       max="10"
+                       min="0"
+                       max="9"
                        name="rating"
                        id="rating"
                        value="{{ old('rating', $b?->rating ?? 8) }}"

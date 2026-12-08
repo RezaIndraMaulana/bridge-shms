@@ -24,7 +24,7 @@ class SinkNodeController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'bridge_id'  => 'required|integer|exists:bridges,id',
+            'bridge_id'  => 'required|integer|exists:bridges,id|unique:sink_nodes,bridge_id',
             'ip_address' => 'nullable|ip',
             'status'     => 'nullable|string|in:active,inactive,maintenance',
         ]);
@@ -56,7 +56,7 @@ class SinkNodeController extends Controller
         $node = SinkNode::findOrFail($id);
 
         $data = $request->validate([
-            'bridge_id'  => 'sometimes|integer|exists:bridges,id',
+            'bridge_id'  => 'sometimes|integer|exists:bridges,id|unique:sink_nodes,bridge_id,' . $id,
             'ip_address' => 'nullable|ip',
             'status'     => 'nullable|string|in:active,inactive,maintenance',
         ]);
