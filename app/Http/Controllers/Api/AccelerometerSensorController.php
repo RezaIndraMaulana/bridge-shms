@@ -11,7 +11,9 @@ class AccelerometerSensorController extends Controller
     /** GET /api/accelerometer-sensors */
     public function index()
     {
-        $sensors = AccelerometerWirelessSensor::with(['bridge:id,name', 'sinkNode:id,ip_address,status'])->get();
+        $sensors = AccelerometerWirelessSensor::with(['bridge:id,name', 'sinkNode:id,ip_address,status'])
+            ->orderBy('id')
+            ->get();
 
         return response()->json([
             'status'  => 'success',

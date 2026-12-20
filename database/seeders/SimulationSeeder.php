@@ -59,7 +59,7 @@ class SimulationSeeder extends Seeder
                 ['truck_detected' => $sample['truck_detected'], 'image_url' => null]
             );
         }
-
+ 
         $this->command->info("✓ 3 CameraData samples inserted.");
 
         // ─── Accelerometer Sensor ─────────────────────────────────────────

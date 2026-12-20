@@ -11,7 +11,7 @@ class SinkNodeController extends Controller
     /** GET /api/sink-nodes */
     public function index()
     {
-        $nodes = SinkNode::with('bridge:id,name')->get();
+        $nodes = SinkNode::with('bridge:id,name')->orderBy('id')->get();
 
         return response()->json([
             'status'  => 'success',

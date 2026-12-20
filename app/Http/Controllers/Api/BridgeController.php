@@ -27,7 +27,7 @@ class BridgeController extends Controller
         return response()->json([
             'status'  => 'success',
             'message' => 'Bridges retrieved.',
-            'data'    => $query->get(),
+            'data'    => $query->orderBy('id')->get(),
         ]);
     }
 
